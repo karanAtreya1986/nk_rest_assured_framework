@@ -79,7 +79,8 @@ public class RestClient {
 		return specBuilder.build();
 	}
 	
-	private RequestSpecification createRequestSpec(Map<String, String> headersMap, Map<String,Object> queryParams, boolean includeAuth) {
+	private RequestSpecification createRequestSpec(Map<String, String> headersMap, Map<String,Object> queryParams,
+                                                   boolean includeAuth) {
 		specBuilder.setBaseUri(baseURI);
 		if(includeAuth) {addAuthorizationHeader();}
 		if(headersMap!=null) {
@@ -92,7 +93,8 @@ public class RestClient {
 	}
 	
 	
-	private RequestSpecification createRequestSpec(Object requestBody, String contentType, boolean includeAuth) {
+	private RequestSpecification createRequestSpec(Object requestBody, String contentType,
+                                                   boolean includeAuth) {
 		specBuilder.setBaseUri(baseURI);
 		if(includeAuth) {addAuthorizationHeader();}
 		setReuqestContentType(contentType);
@@ -103,7 +105,8 @@ public class RestClient {
 		return specBuilder.build();
 	}
 	
-	private RequestSpecification createRequestSpec(Object requestBody, String contentType, Map<String, String> headersMap, boolean includeAuth) {
+	private RequestSpecification createRequestSpec(Object requestBody, String contentType,
+                                                   Map<String, String> headersMap, boolean includeAuth) {
 		specBuilder.setBaseUri(baseURI);
 		if(includeAuth) {addAuthorizationHeader();}
 		setReuqestContentType(contentType);
@@ -138,7 +141,8 @@ public class RestClient {
 		return RestAssured.given(createRequestSpec(headersMap, includeAuth)).when().get(serviceUrl);
 	}
 	
-	public Response get(String serviceUrl, Map<String, Object> queryParams,  Map<String, String> headersMap, boolean includeAuth, boolean log) {
+	public Response get(String serviceUrl, Map<String, Object> queryParams,  Map<String, String> headersMap,
+                        boolean includeAuth, boolean log) {
 		
 		if(log) {
 			return RestAssured.given(createRequestSpec(headersMap, queryParams, includeAuth)).log().all()
@@ -161,7 +165,8 @@ public class RestClient {
 	}
 	
 	
-	public Response post(String serviceUrl, String contentType, Object requestBody, Map<String, String> headersMap, boolean includeAuth, boolean log) {
+	public Response post(String serviceUrl, String contentType, Object requestBody,
+                         Map<String, String> headersMap, boolean includeAuth, boolean log) {
 		if(log) {
 			return RestAssured.given(createRequestSpec(requestBody, contentType, headersMap, includeAuth)).log().all()
 				.when()
@@ -185,7 +190,8 @@ public class RestClient {
 	}
 	
 	
-	public Response put(String serviceUrl, String contentType, Object requestBody, Map<String, String> headersMap, boolean includeAuth, boolean log) {
+	public Response put(String serviceUrl, String contentType, Object requestBody,
+                        Map<String, String> headersMap, boolean includeAuth, boolean log) {
 		if(log) {
 			return RestAssured.given(createRequestSpec(requestBody, contentType, headersMap, includeAuth)).log().all()
 				.when()
@@ -197,7 +203,8 @@ public class RestClient {
 	}
 	
 	
-	public Response patch(String serviceUrl, String contentType, Object requestBody, boolean includeAuth,  boolean log) {
+	public Response patch(String serviceUrl, String contentType, Object requestBody,
+                          boolean includeAuth,  boolean log) {
 		if(log) {
 			return RestAssured.given(createRequestSpec(requestBody, contentType, includeAuth)).log().all()
 				.when()
@@ -209,7 +216,8 @@ public class RestClient {
 	}
 	
 	
-	public Response patch(String serviceUrl, String contentType, Object requestBody, Map<String, String> headersMap, boolean includeAuth, boolean log) {
+	public Response patch(String serviceUrl, String contentType, Object requestBody, Map<String,
+            String> headersMap, boolean includeAuth, boolean log) {
 		if(log) {
 			return RestAssured.given(createRequestSpec(requestBody, contentType, headersMap, includeAuth)).log().all()
 				.when()
